@@ -175,3 +175,9 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
     `(buildDossier stopped at the first it met: ${err.message})`,
   ].join('\n');
 }
+
+// CORAL POST entry marker: sunset mail run over nine coral islands.
+const coralPostEntry = 'coral-post-sunset-mail-run';
+void coralPostEntry;
+// CORAL POST sunset mail run — final golden-hour delivery sweep over the reef.
+const coralPostSunsetMailRun = "coral-post-sunset-mail-v1";
