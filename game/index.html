@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CORAL POST — Sunset Mail Run</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div>
+<div id="damageFlash"></div>
+<div id="marker" class="hidden"><span>▼</span><b id="markerName">CORAL HARBOR</b><small id="markerDist">154m</small></div>
+
+<header id="hud" class="hidden">
+  <div id="objective"><span id="objIcon">✉</span><div><b id="objTitle">DROP MAIL AT CORAL HARBOR</b><small id="objSub">Fly through the gold ring, then press E</small></div><strong id="objDist">120m</strong></div>
+  <div id="route"><span>🌅 SUNSET</span><div id="routeBar"><i id="routeFill"></i><em id="routePlane">✈</em></div><span>🌌 AURORA</span></div>
+  <div id="gauges">
+    <div class="gauge"><small>ALT</small><b id="alt">42</b><span>m</span></div>
+    <div class="gauge"><small>SPEED</small><b id="spd">86</b><span>km/h</span></div>
+    <div class="gauge"><small>HDG</small><b id="hdg">000°</b><span>N</span></div>
+  </div>
+  <div id="meters">
+    <label>FUEL <span class="bar"><i id="fuelFill"></i></span></label>
+    <label>HULL <span class="bar hull"><i id="hullFill"></i></span></label>
+    <div id="cargo">✉ <b id="mail">54</b> mail &nbsp; ◎ <b id="rings">0/18</b> &nbsp; ★ <b id="score">0</b></div>
+  </div>
+  <canvas id="minimap" width="150" height="150"></canvas>
+  <div id="toast"></div>
+  <div id="chain"></div>
+</header>
+
+<div id="cockpit" class="hidden">
+  <div id="dash">
+    <div class="dial"><small>ALT</small><b id="cAlt">42</b><i class="needle" id="nAlt"></i></div>
+    <div class="dial big"><small>ATTITUDE</small><div id="horizon"><i></i></div></div>
+    <div class="dial"><small>SPEED</small><b id="cSpd">86</b><i class="needle" id="nSpd"></i></div>
+    <div class="dial"><small>FUEL</small><b id="cFuel">100</b><i class="needle" id="nFuel"></i></div>
+    <div id="dashPlate">CORAL POST · CP-9</div>
+  </div>
+</div>
+
+<section id="menu" class="panel">
+  <div class="badge">✉ 9 ISLANDS · 54 MAIL · 18 RINGS</div>
+  <h1>CORAL<span>POST</span></h1>
+  <p class="tag">Sunset Mail Run — skim the teal sea, thread gold rings,<br>drop mail on nine candy islands before the aurora fades.</p>
+  <div class="cards">
+    <div><b>◎ RING</b><small>thread for chain ×8</small></div>
+    <div><b>✉ DROP</b><small>E over the harbor ring</small></div>
+    <div><b>🌀 THERMAL</b><small>climb free, save fuel</small></div>
+    <div><b>⛈ SQUALL</b><small>gusts drain hull</small></div>
+  </div>
+  <div id="bountyBoard">📋 <b>BOUNTY BOARD</b> · 9 island drops <b>+2700★</b> · 18 rings <b>+2700★</b> · chain ×8 · aurora landing bonus</div>
+  <button id="playBtn" class="primary">▶ &nbsp;START MAIL RUN</button>
+  <div class="row">
+    <button id="garageBtn">🔧 GARAGE</button>
+    <label class="quality">GRAPHICS
+      <select id="quality"><option value="low">Low</option><option value="med" selected>Medium</option><option value="ultra">Ultra</option></select>
+    </label>
+    <button id="soundBtn">🔊 SOUND</button>
+  </div>
+  <p class="keys">W/S throttle · A/D bank · ↑/↓ pitch · SPACE boost · E drop mail · C cockpit · P pause</p>
+  <p id="best"></p>
+</section>
+
+<section id="garage" class="panel hidden">
+  <h2>🔧 CORAL GARAGE</h2>
+  <p class="tag">Stamps banked: <b id="stamps">0</b> ★ — every upgrade really flies.</p>
+  <div id="upgrades"></div>
+  <button id="garageBack" class="primary">← BACK TO RUNWAY</button>
+</section>
+
+<section id="pause" class="panel small hidden">
+  <h2>⏸ PAUSED</h2>
+  <button id="resumeBtn" class="primary">▶ RESUME</button>
+  <button id="restartBtn">↻ RESTART RUN</button>
+  <button id="menuBtn">⌂ MAIN MENU</button>
+</section>
+
+<section id="results" class="panel hidden">
+  <div class="badge" id="resBadge">ROUTE COMPLETE</div>
+  <h2 id="resTitle">🌌 AURORA DELIVERED!</h2>
+  <div id="resStats"></div>
+  <button id="againBtn" class="primary">▶ FLY AGAIN</button>
+  <button id="resMenuBtn">⌂ MAIN MENU</button>
+</section>
+
+<div id="touch" class="hidden">
+  <button data-k="left">◀</button><button data-k="right">▶</button>
+  <button data-k="up">▲</button><button data-k="down">▼</button>
+  <button data-k="drop" class="wide">✉ DROP</button><button data-k="boost" class="wide">🔥</button>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
